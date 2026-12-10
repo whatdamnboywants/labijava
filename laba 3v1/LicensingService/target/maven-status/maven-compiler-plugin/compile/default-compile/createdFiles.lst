@@ -1,0 +1,17 @@
+model/PromoCode.class
+service/impl/SmsNotification.class
+model/SoftwareLicense.class
+main.class
+exception/DuplicateSubscriptionException.class
+model/UserSubscription.class
+exception/InvalidEmailException.class
+model/CorporateSubscription.class
+service/impl/EmailNotification.class
+exception/InvalidSubscriptionException.class
+licenseserver/LicenseServer.class
+model/CloudSync.class
+exception/SubscriptionNotFoundException.class
+exception/PromoCodeExpiredException.class
+service/NotificationService.class
+exception/InsuficientFundsException.class
+exception/InvalidPromocodeException.class

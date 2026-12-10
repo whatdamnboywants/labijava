@@ -1,0 +1,17 @@
+/Users/damnboyo/IdeaProjects/LicensingService/src/main/java/exception/DuplicateSubscriptionException.java
+/Users/damnboyo/IdeaProjects/LicensingService/src/main/java/exception/InsuficientFundsException.java
+/Users/damnboyo/IdeaProjects/LicensingService/src/main/java/exception/InvalidEmailException.java
+/Users/damnboyo/IdeaProjects/LicensingService/src/main/java/exception/InvalidPromocodeException.java
+/Users/damnboyo/IdeaProjects/LicensingService/src/main/java/exception/InvalidSubscriptionException.java
+/Users/damnboyo/IdeaProjects/LicensingService/src/main/java/exception/PromoCodeExpiredException.java
+/Users/damnboyo/IdeaProjects/LicensingService/src/main/java/exception/SubscriptionNotFoundException.java
+/Users/damnboyo/IdeaProjects/LicensingService/src/main/java/licenseserver/LicenseServer.java
+/Users/damnboyo/IdeaProjects/LicensingService/src/main/java/main.java
+/Users/damnboyo/IdeaProjects/LicensingService/src/main/java/model/CloudSync.java
+/Users/damnboyo/IdeaProjects/LicensingService/src/main/java/model/CorporateSubscription.java
+/Users/damnboyo/IdeaProjects/LicensingService/src/main/java/model/PromoCode.java
+/Users/damnboyo/IdeaProjects/LicensingService/src/main/java/model/SoftwareLicense.java
+/Users/damnboyo/IdeaProjects/LicensingService/src/main/java/model/UserSubscription.java
+/Users/damnboyo/IdeaProjects/LicensingService/src/main/java/service/NotificationService.java
+/Users/damnboyo/IdeaProjects/LicensingService/src/main/java/service/impl/EmailNotification.java
+/Users/damnboyo/IdeaProjects/LicensingService/src/main/java/service/impl/SmsNotification.java
