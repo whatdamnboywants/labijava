@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="ui.MainController" prefWidth="1150" prefHeight="725" spacing="14"
+      stylesheets="@app.css" styleClass="workspace">
+    <HBox alignment="CENTER_LEFT" spacing="10">
+        <VBox spacing="2">
+            <Label text="LicensingService" styleClass="product"/>
+            <Label text="Управление лицензиями" styleClass="page-title"/>
+        </VBox>
+        <Region HBox.hgrow="ALWAYS"/>
+        <TextField fx:id="payEmail" promptText="Email для оплаты" prefWidth="215" onAction="#pay"/>
+        <Button fx:id="payButton" text="Провести оплату" onAction="#pay" styleClass="pay-button"/>
+    </HBox>
+    <TableView fx:id="table" VBox.vgrow="ALWAYS" minHeight="165">
+        <placeholder><Label text="Пока нет зарегистрированных лицензий"/></placeholder>
+        <columns>
+            <TableColumn fx:id="indexCol" text="№" minWidth="37" prefWidth="37" maxWidth="48" sortable="false"/>
+            <TableColumn fx:id="emailCol" text="Email" minWidth="134" prefWidth="168"/>
+            <TableColumn fx:id="phoneCol" text="Телефон" minWidth="108" prefWidth="116"/>
+            <TableColumn fx:id="ownerCol" text="Владелец" minWidth="102" prefWidth="150"/>
+            <TableColumn fx:id="typeCol" text="Тип" minWidth="85" prefWidth="122"/>
+            <TableColumn fx:id="planCol" text="Тариф" minWidth="78" prefWidth="86"/>
+            <TableColumn fx:id="priceCol" text="К оплате, ₽" minWidth="91" prefWidth="102"/>
+            <TableColumn fx:id="optionsCol" text="Опции" minWidth="101" prefWidth="157"/>
+            <TableColumn fx:id="statusCol" text="Статус" minWidth="99" prefWidth="110"/>
+        </columns>
+    </TableView>
+    <HBox alignment="CENTER_LEFT" spacing="28" styleClass="summary">
+        <Label fx:id="clientCount" text="Клиентов  0"/>
+        <Label fx:id="revenue" text="Прогноз выручки  0,00 ₽"/>
+    </HBox>
+    <VBox spacing="11" styleClass="form">
+        <Label text="Новая лицензия" styleClass="section-title"/>
+        <GridPane hgap="12" vgap="10">
+            <columnConstraints>
+                <ColumnConstraints percentWidth="22"/>
+                <ColumnConstraints percentWidth="22"/>
+                <ColumnConstraints percentWidth="20"/>
+                <ColumnConstraints percentWidth="20"/>
+                <ColumnConstraints percentWidth="16"/>
+            </columnConstraints>
+            <VBox spacing="4">
+                <Label text="Email"/><TextField fx:id="email" promptText="name@example.test"/>
+            </VBox>
+            <VBox spacing="4" GridPane.columnIndex="1">
+                <Label text="Телефон"/><TextField fx:id="phone" promptText="+7 (900) 000-00-00"/>
+            </VBox>
+            <VBox spacing="4" GridPane.columnIndex="2" GridPane.columnSpan="2">
+                <Label text="Имя владельца или компания"/><TextField fx:id="owner" promptText="Иван Петров"/>
+            </VBox>
+            <VBox spacing="4" GridPane.columnIndex="4">
+                <Label text="Программа"/><TextField fx:id="software" text="Лицензия на ПО"/>
+            </VBox>
+            <VBox spacing="4" GridPane.rowIndex="1">
+                <Label text="Тип подписки"/><ComboBox fx:id="type" maxWidth="Infinity"/>
+            </VBox>
+            <VBox spacing="4" GridPane.rowIndex="1" GridPane.columnIndex="1">
+                <Label text="Тариф"/><ComboBox fx:id="plan" maxWidth="Infinity"/>
+            </VBox>
+            <VBox spacing="4" GridPane.rowIndex="1" GridPane.columnIndex="2">
+                <Label text="Базовая цена, ₽"/><TextField fx:id="basePrice" promptText="500,00"/>
+            </VBox>
+            <VBox spacing="4" GridPane.rowIndex="1" GridPane.columnIndex="3">
+                <Label text="Начальный баланс, ₽"/><TextField fx:id="balance" text="5000"/>
+            </VBox>
+            <VBox spacing="4" GridPane.rowIndex="1" GridPane.columnIndex="4">
+                <Label text="Рабочих мест"/><TextField fx:id="seats" text="1"/>
+            </VBox>
+        </GridPane>
+        <HBox spacing="16" alignment="CENTER_LEFT">
+            <CheckBox fx:id="cloud" text="Облачная копия (+150 ₽)"/>
+            <CheckBox fx:id="support" text="Поддержка (+100 ₽)"/>
+            <CheckBox fx:id="archive" text="Архив версий (+50 ₽)"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button fx:id="registerButton" text="Зарегистрировать" onAction="#register" styleClass="primary"/>
+        </HBox>
+    </VBox>
+</VBox>
