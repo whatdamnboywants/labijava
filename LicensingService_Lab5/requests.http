@@ -1,0 +1,58 @@
+@host = http://127.0.0.1:8080/api
+@email = corp_web@skyservice.ru
+
+### 1. Создать подписку (201). Для нового прогона поменяй @email вверху.
+POST {{host}}/subscriptions
+Content-Type: application/json
+
+{
+  "email": "{{email}}",
+  "phone": "+79991112233",
+  "ownerName": "ООО Вектор",
+  "type": "CORPORATE",
+  "planName": "PREMIUM",
+  "basePrice": 1500,
+  "licensesCount": 5,
+  "options": [{"name": "4K Ultra HD", "price": 200}]
+}
+
+### 2. Список (200). До оплаты баланс 20000, paid = false.
+GET {{host}}/subscriptions
+
+### 3. VIP (200). Вектор входит при пороге 14500.
+GET {{host}}/subscriptions/vip?min=14500
+
+### 4. VIP (200). Вектор не входит при пороге 14501.
+GET {{host}}/subscriptions/vip?min=14501
+
+### 5. Оплата (200). Списано 14500, осталось 5500. Повтор сразу даст 400.
+POST {{host}}/billing/pay
+Content-Type: application/json
+
+{"email":"{{email}}"}
+
+### 6. Проверить paid = true
+GET {{host}}/subscriptions
+
+### 7. Неизвестный адрес (404)
+POST {{host}}/billing/pay
+Content-Type: application/json
+
+{"email":"missing@example.test"}
+
+### 8. Неверный порог (400)
+GET {{host}}/subscriptions/vip?min=abc
+
+### 9. Личная подписка (201)
+POST {{host}}/subscriptions
+Content-Type: application/json
+
+{
+  "email": "user@example.test",
+  "phone": "89000000001",
+  "ownerName": "Анна",
+  "type": "USER",
+  "planName": "STANDARD",
+  "basePrice": 500,
+  "options": []
+}
